@@ -1,0 +1,74 @@
+openapi: 3.1.0
+info:
+  title: Bacon Player 2 API
+  version: 1.0.0
+  description: API de mensajes para integraciones autorizadas; no controla directamente 99 Noches en el Bosque.
+servers:
+  - url: https://TU-DOMINIO
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Command:
+      type: object
+      required: [command]
+      properties:
+        command:
+          type: string
+          enum: [follow, stop, assist, collect_request]
+    State:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [idle, following, assisting, working, error]
+        note:
+          type: string
+paths:
+  /health:
+    get:
+      security: []
+      summary: Estado del servicio
+      responses:
+        '200':
+          description: API disponible
+  /v1/bot/state:
+    get:
+      summary: Consultar estado de BOT
+      responses:
+        '200':
+          description: Estado actual
+    post:
+      summary: Actualizar estado desde una integración autorizada
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/State'
+      responses:
+        '200':
+          description: Estado actualizado
+  /v1/bot/commands:
+    post:
+      summary: Encolar una solicitud para BOT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Command'
+      responses:
+        '202':
+          description: Solicitud encolada; no significa que el juego la haya ejecutado
+  /v1/bot/commands/next:
+    get:
+      summary: Obtener la siguiente solicitud pendiente
+      responses:
+        '200':
+          description: Solicitud o null si no hay pendientes
