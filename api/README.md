@@ -39,3 +39,9 @@ curl -X POST https://TU-DOMINIO/v1/bot/commands \
 - La cola y el estado viven en memoria: se reinician al reiniciar el servicio.
 - No hay integración oficial verificada con 99 Noches.
 - No incluye exploits, automatización del cliente ni evasión de protecciones.
+
+## Despliegue en Render
+
+El repositorio incluye `../render.yaml` como Blueprint. Para desplegarlo, inicia sesión en Render, crea un **New + → Blueprint**, conecta este repositorio y confirma la creación del servicio. Render generará `BACON_API_TOKEN` automáticamente a partir de la configuración. No compartas ese token.
+
+El despliegue no puede completarse desde este repositorio por sí solo: Render requiere que el propietario inicie sesión y autorice la creación del servicio. Después del despliegue, usa la URL pública asignada por Render y comprueba `/health`.
