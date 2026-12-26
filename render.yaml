@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: bacon-player2-api
+    runtime: node
+    plan: free
+    rootDir: api
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BACON_API_TOKEN
+        generateValue: true
