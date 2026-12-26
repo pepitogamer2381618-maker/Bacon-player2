@@ -1,0 +1,13 @@
+{
+  "name": "bacon-player2-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for authorized Bacon BOT integrations",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
